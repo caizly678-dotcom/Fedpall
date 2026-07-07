@@ -3,10 +3,7 @@ import torch
 from torchvision import datasets, transforms
 import numpy as np
 import data_utils
-import seaborn as sns
-import pandas as pd
 from torch import nn
-import matplotlib.pyplot as plt
 import os
 from collections import defaultdict
 import pickle

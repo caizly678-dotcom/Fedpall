@@ -1,0 +1,16 @@
+{
+  "art_painting_acc": 21.875,
+  "art_painting_classifier_retrain_loss": 2.115419387817383,
+  "art_painting_loss": 2.075081169605255,
+  "average_acc": 15.625,
+  "cartoon_acc": 14.0625,
+  "cartoon_classifier_retrain_loss": 2.0461039543151855,
+  "cartoon_loss": 1.9736194610595703,
+  "photo_acc": 12.5,
+  "photo_classifier_retrain_loss": 1.921635389328003,
+  "photo_loss": 1.985606074333191,
+  "round": 1,
+  "sketch_acc": 14.0625,
+  "sketch_classifier_retrain_loss": 2.138941764831543,
+  "sketch_loss": 1.9985473155975342
+}

@@ -6,21 +6,16 @@ import numpy as np
 import pandas as pd
 import random
 from models import *
-from tensorboardX import SummaryWriter
 from tqdm import tqdm
-import torchvision.models as tmodels
 from update import LocalUpdate, LocalTest
 import copy
 from torch import nn
 from math import sqrt
 import os
 import time
-from transformers import ViTModel, ViTConfig
 import collections
 import time
 from collections import Counter
-from PIL import Image
-import concurrent.futures
 import pickle
 
 def generate_random_tensor(size, p):
@@ -1248,6 +1243,7 @@ def fed_main(args):
         datasets = ["digit", "office", "PACS"]
         # modes = ["SingleSet", "fedavg", "fedprox", "perfedavg", "fedrep", "fedproto", "fedBN", "moon", "adcol", "RUCR", "fed_heal", "ours"]
         # modes = "ours"
+        modes = args.mode
         seeds = [0,1,2]
         args.iters = 100
         args.lr = 0.01

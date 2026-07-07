@@ -3,17 +3,19 @@ base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(base_path)
 import torch
 import pickle as pkl
-import scipy.io as scio
 import numpy as np
-from sklearn.model_selection import StratifiedShuffleSplit, StratifiedKFold
 from collections import  Counter
 # import requests
 # from tqdm import tqdm
 # import zipfile
 import collections
 import pickle
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
                                 
 def stratified_split(X,y):
+    from sklearn.model_selection import StratifiedShuffleSplit
+
     sss = StratifiedShuffleSplit(n_splits=1, test_size=0.2, random_state=0)
 
     for train_index, test_index in sss.split(X, y):
@@ -70,6 +72,8 @@ def process_svhn():
     (19858, 32, 32, 3)
     (19858,)
     """
+    import scipy.io as scio
+
     train = scio.loadmat('SVHN/train_32x32.mat')
     test = scio.loadmat('SVHN/test_32x32.mat')
 
@@ -157,6 +161,8 @@ def process_synth():
     (97791, 32, 32, 3)
     (97791,)
     """
+    import scipy.io as scio
+
     train = scio.loadmat('SynthDigits/synth_train_32x32.mat')
     test = scio.loadmat('SynthDigits/synth_test_32x32.mat')
 
@@ -222,7 +228,13 @@ def split(data_path, percentage=0.1):
     """
     split each single dataset into multiple partitions for client scaling training
     """
-    images, labels = np.load(os.path.join(data_path, 'train.pkl'), allow_pickle=True)
+    train_file = os.path.join(data_path, 'train.pkl')
+    if not os.path.exists(train_file):
+        raise FileNotFoundError(
+            f"Missing {train_file}. Run this script from {SCRIPT_DIR} or place the processed "
+            f"train.pkl under {os.path.join(SCRIPT_DIR, data_path)}."
+        )
+    images, labels = np.load(train_file, allow_pickle=True)
     part_num = int(1./percentage)
     total_size = len(images)
     size_per_partition = total_size // part_num
@@ -240,6 +252,7 @@ def split(data_path, percentage=0.1):
     
 
 if __name__  == '__main__':
+    os.chdir(SCRIPT_DIR)
     # print('Processing...')        
     # print('--------MNIST---------')
     # process_mnist()
@@ -264,4 +277,3 @@ if __name__  == '__main__':
         with open(f"{data}/partitions/train_part{0}.pkl", "rb") as f:
             t = pickle.load(f)
         print(Counter(t[1]))
-

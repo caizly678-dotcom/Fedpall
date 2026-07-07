@@ -1,0 +1,37 @@
+dataset: PACS
+data_root: /workspace/FedPHA/DATA/PACS
+output_dir: outputs/fedpall_baseline/pacs/seed_{seed}
+device: cuda:0
+seed: 0
+split_seed: 0
+
+num_clients: 4
+num_classes: 7
+domains:
+  - art_painting
+  - cartoon
+  - photo
+  - sketch
+
+rounds: 100
+local_epochs: 10
+server_epochs: 3
+classifier_retrain_epochs: 1
+optimizer: SGD
+learning_rate: 0.01
+momentum: 0.9
+weight_decay: 0.00001
+batch_size: 32
+num_workers: 4
+image_size: 64
+
+mu: 0.1
+delta: 0.1
+alpha: 0.8
+mask_keep_prob: 0.9
+temperature: 3.0
+
+max_batches_per_epoch:
+max_collect_batches:
+max_train_samples_per_client:
+max_test_samples_per_client:

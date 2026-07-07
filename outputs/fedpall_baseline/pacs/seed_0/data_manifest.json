@@ -1,0 +1,63 @@
+{
+  "classes": {
+    "dog": 0,
+    "elephant": 1,
+    "giraffe": 2,
+    "guitar": 3,
+    "horse": 4,
+    "house": 5,
+    "person": 6
+  },
+  "data_root": "/workspace/FedPHA/DATA/PACS",
+  "domain_class_counts": {
+    "art_painting": {
+      "dog": 379,
+      "elephant": 255,
+      "giraffe": 285,
+      "guitar": 184,
+      "horse": 201,
+      "house": 295,
+      "person": 449
+    },
+    "cartoon": {
+      "dog": 389,
+      "elephant": 457,
+      "giraffe": 346,
+      "guitar": 135,
+      "horse": 324,
+      "house": 288,
+      "person": 405
+    },
+    "photo": {
+      "dog": 189,
+      "elephant": 202,
+      "giraffe": 182,
+      "guitar": 186,
+      "horse": 199,
+      "house": 280,
+      "person": 432
+    },
+    "sketch": {
+      "dog": 772,
+      "elephant": 740,
+      "giraffe": 753,
+      "guitar": 608,
+      "horse": 816,
+      "house": 80,
+      "person": 160
+    }
+  },
+  "domain_total_counts": {
+    "art_painting": 2048,
+    "cartoon": 2344,
+    "photo": 1670,
+    "sketch": 3929
+  },
+  "domains": [
+    "art_painting",
+    "cartoon",
+    "photo",
+    "sketch"
+  ],
+  "raw_root": "/workspace/FedPHA/DATA/PACS/raw_images"
+}

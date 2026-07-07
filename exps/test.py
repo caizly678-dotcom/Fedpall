@@ -3,42 +3,36 @@ from option import args_parser
 from util import *
 import torch
 import numpy as np
-import pandas as pd
-import random
 from models import *
-from tensorboardX import SummaryWriter
-from tqdm import tqdm
-import torchvision.models as tmodels
-from update import LocalUpdate, LocalTest
-import copy
-from torch import nn
-from math import sqrt
 import os
-import time
-from transformers import ViTModel, ViTConfig
-import collections
-import time
-from collections import Counter
-from PIL import Image
-import concurrent.futures
-import pickle
 
 def test_ours(args, local_model, test_loader):
     correct = 0
-    model.eval()
+    local_model.eval()
     train_iter = iter(test_loader)
     for batch_idx in range(len(train_iter)):
         images, labels = next(train_iter)
         images, labels = images.to(args.device).float(), labels.to(args.device).long()
-        rep, logits = model(images)
+        rep, logits = local_model(images)
         pred = logits.data.max(1)[1]
         correct += pred.eq(labels.view(-1)).sum().item()
     acc = correct / len(test_loader.dataset)  
     return acc
 
+def resolve_weights_path(args, dataset):
+    candidates = [
+        os.path.join("weights", str(args.seed), args.dataset, f"best_local_model_{dataset}.pth"),
+        os.path.join("weights", "weights", str(args.seed), args.dataset, f"best_local_model_{dataset}.pth"),
+    ]
+    for path in candidates:
+        if os.path.exists(path):
+            return path
+    raise FileNotFoundError(
+        "Missing model weights. Checked: " + ", ".join(candidates)
+    )
+
 if __name__ == "__main__":
     args = args_parser()
-    args.dataset = "PACS"
     seeds = [0,1,2]
     test_acc = []
     for seed in seeds:
@@ -67,7 +61,7 @@ if __name__ == "__main__":
             _, test_loader_list = prepare_data_PACS_feature_noniid(args=args)
         print(args)
         for idx, dataset in enumerate(datasets_name):
-            weights_path = f"weights/{args.seed}/{args.dataset}/best_local_model_{dataset}.pth"
+            weights_path = resolve_weights_path(args, dataset)
             # load best model weight
             model = adcol_model(args.num_classes).to(args.device)
             model.load_state_dict(torch.load(weights_path, weights_only=False, map_location=args.device))

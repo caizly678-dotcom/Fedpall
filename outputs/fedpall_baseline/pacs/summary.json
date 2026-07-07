@@ -1,0 +1,52 @@
+{
+  "aggregate": {
+    "art_painting_best": {
+      "mean": null,
+      "std": 0.0
+    },
+    "art_painting_final": {
+      "mean": null,
+      "std": 0.0
+    },
+    "average_best": {
+      "mean": null,
+      "std": 0.0
+    },
+    "average_final": {
+      "mean": null,
+      "std": 0.0
+    },
+    "cartoon_best": {
+      "mean": null,
+      "std": 0.0
+    },
+    "cartoon_final": {
+      "mean": null,
+      "std": 0.0
+    },
+    "photo_best": {
+      "mean": null,
+      "std": 0.0
+    },
+    "photo_final": {
+      "mean": null,
+      "std": 0.0
+    },
+    "sketch_best": {
+      "mean": null,
+      "std": 0.0
+    },
+    "sketch_final": {
+      "mean": null,
+      "std": 0.0
+    }
+  },
+  "paper_reference_gap_best_mean": {
+    "art_painting": null,
+    "average": null,
+    "cartoon": null,
+    "photo": null,
+    "sketch": null
+  },
+  "seeds": []
+}
